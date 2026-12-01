@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.4.0] - 2026-12-01
 
 ### Added
 - **`--json FILE`** writes the findings as data, for scripts, dashboards and editors, or to stdout with `--json -`. It has the scan's metadata, counts by severity and of fixable, known exploited and likely exploited findings, every finding in the report's order with its severity, CVSS, fix, KEV and EPSS data and a `priority` (`known_exploited`, `likely_exploited` or `other`), the findings VEX ruled out, and which `--fail-on` categories fired or couldn't be checked. A Cloudsmith repository summary gives its counts and packages. On its own, `--json` replaces the HTML report; add `-o` for both. The keys are listed in the CLI reference.
