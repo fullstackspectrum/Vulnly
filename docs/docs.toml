@@ -1,0 +1,26 @@
+# Site docs for fullstackspectrum.com/docs/vulnly/.
+# The website's scripts/build_docs.py reads this file and the pages it lists
+# from the public repo (fullstackspectrum/Vulnly), which sync-public-docs.yml
+# keeps in step with docs/ here. Paths are relative to this folder. A page's
+# slug is its path without ".md" ("index" becomes the tool's landing page),
+# so keep file names stable: they are URLs.
+
+name = "Vulnly"
+tagline = "Turns scanner JSON into one offline HTML report, ranked with KEV, EPSS and VEX."
+accent = "yellow"
+
+[[section]]
+name = "Start"
+pages = ["index.md", "getting-started.md", "install.md"]
+
+[[section]]
+name = "Guides"
+pages = ["guides/scanners.md", "guides/prioritising.md", "guides/ci-gating.md", "guides/offline.md", "guides/vex.md", "guides/branding.md"]
+
+[[section]]
+name = "Reference"
+pages = ["reference/cli.md", "reference/input-formats.md", "reference/report.md"]
+
+[[section]]
+name = "Project"
+pages = ["../CHANGELOG.md", "../SECURITY.md"]
