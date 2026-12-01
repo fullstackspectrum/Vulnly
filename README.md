@@ -242,7 +242,7 @@ wrapping OpenVEX are read too.
 ### CI gating
 
 `--fail-on` exits 1 when any listed category occurs. The report is written
-either way.
+either way. An input Vulnly can't read exits 2, so the two can't be confused.
 
 | Category | Fails when |
 | --- | --- |
@@ -258,6 +258,23 @@ vulnly scan.json --fail-on kev,epss
 
 A `kev` or `epss` gate fails, rather than passes, when that data couldn't be
 looked up, so a network outage can't wave a build through.
+
+### JSON output
+
+`--json FILE` writes the findings as data, for scripts, dashboards and
+editors (the Full-Stack-Spectrum VS Code extension reads it); `--json -` writes
+it to stdout. On its own it replaces the HTML report; add `-o` for both.
+
+```bash
+vulnly scan.json --json - | jq '.vulnerabilities[] | select(.priority == "known_exploited") | .identifier'
+vulnly scan.json -o report.html --json findings.json -q
+```
+
+It holds the scan's metadata, the counts, every finding in the report's order
+with its severity, CVSS, fix, KEV and EPSS data and `priority`
+(`known_exploited`, `likely_exploited` or `other`), the findings VEX ruled out,
+and what `--fail-on` caught. The keys are listed in the
+[CLI reference](https://fullstackspectrum.com/docs/vulnly/reference/cli#json-output).
 
 ## Example report
 
@@ -276,14 +293,11 @@ search, severity, fixable and exploitation filters, and CSV export:
 ## Usage
 
 ```
-usage: vulnly [-h] [-v] [-o OUTPUT] [--logo LOGO]
-              [--theme {dark,light}] [--source SOURCE]
-              [--package PACKAGE]
-              [--package-version PACKAGE_VERSION]
-              [--repository REPOSITORY] [--no-enrich] [--kev FILE]
-              [--epss FILE] [--epss-threshold P]
-              [--sort {priority,severity}] [--vex FILE]
-              [--fail-on LIST]
+usage: vulnly [-h] [-v] [-o OUTPUT] [--json FILE] [-q] [--logo LOGO]
+              [--theme {dark,light}] [--source SOURCE] [--package PACKAGE]
+              [--package-version PACKAGE_VERSION] [--repository REPOSITORY]
+              [--no-enrich] [--kev FILE] [--epss FILE] [--epss-threshold P]
+              [--sort {priority,severity}] [--vex FILE] [--fail-on LIST]
               input
 
 Generate an HTML vulnerability report from a JSON input file.
@@ -295,8 +309,14 @@ positional arguments:
 options:
   -h, --help            show this help message and exit
   -v, --version         show program's version number and exit
-  -o, --output OUTPUT   Output HTML file path (default: auto-generated from
-                        package metadata)
+  -o, --output, --html OUTPUT
+                        Output HTML file path (default: auto-generated from
+                        package metadata; with --json and no -o, no HTML is
+                        written)
+  --json FILE           write the findings as JSON, for scripts and editors
+                        ('-' for stdout)
+  -q, --quiet           print nothing to stdout; warnings and errors still go
+                        to stderr
   --logo LOGO           Path to a custom logo image (embedded in the report as
                         a data URI)
   --theme {dark,light}  Report colour theme (default: dark)

@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **`--json FILE`** writes the findings as data, for scripts, dashboards and editors, or to stdout with `--json -`. It has the scan's metadata, counts by severity and of fixable, known exploited and likely exploited findings, every finding in the report's order with its severity, CVSS, fix, KEV and EPSS data and a `priority` (`known_exploited`, `likely_exploited` or `other`), the findings VEX ruled out, and which `--fail-on` categories fired or couldn't be checked. A Cloudsmith repository summary gives its counts and packages. On its own, `--json` replaces the HTML report; add `-o` for both. The keys are listed in the CLI reference.
+- `-q` / `--quiet` prints nothing to stdout; warnings and errors still go to stderr.
+- `--html` is another name for `-o` / `--output`, and `--no-color` is accepted, so Vulnly takes the same output flags as Lockly, Basely and Sbomly.
+
+### Changed
+- **An input Vulnly can't read, or a wrong option, now exits 2**, as Lockly, Basely and Sbomly do. Before, an unreadable or unrecognised input exited 1, the same as a `--fail-on` result, so a broken pipeline could pass for a gate failure. A `--fail-on` category that occurs, or can't be checked, still exits 1. A script that checks for a non-zero exit is unaffected; one that checks for exactly 1 should check for 2 as well.
+
 ## [1.3.1] - 2026-11-23
 
 ### Changed

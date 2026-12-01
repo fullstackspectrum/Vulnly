@@ -80,7 +80,16 @@ jobs:
 | Code | Meaning |
 | --- | --- |
 | `0` | report written, and nothing in `--fail-on` occurred |
-| `1` | a `--fail-on` category occurred, or the input couldn't be read or understood |
-| `2` | bad command-line usage |
+| `1` | a `--fail-on` category occurred, or couldn't be checked |
+| `2` | the input couldn't be read or understood, or bad command-line usage |
 
-Unlike Lockly, Basely and Sbomly, an unreadable input also exits `1`. If you need to tell the two apart, check stderr: a gate failure starts with `Failing`, an input problem with `Error:`.
+As with Lockly, Basely and Sbomly, an input Vulnly can't read exits `2`, so a broken pipeline can't pass for a gate result. Earlier versions exited `1`.
+
+## Reading the result in a script
+
+`--json` gives the gate's result as data: `fail_on.triggered` has each category that fired with its count, and `fail_on.unchecked` those that couldn't be checked. See [JSON output](../reference/cli.md#json-output).
+
+```bash
+vulnly trivy.json -o vulnly-report.html --json vulnly.json --fail-on kev,epss
+jq '.fail_on' vulnly.json
+```
